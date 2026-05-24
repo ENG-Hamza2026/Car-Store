@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض السيارات | عرض المنتجات</title>
+    
+    <!-- مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/user/show_car.css">
+    
+    
+   
+</head>
+<body>
+
+    <header class="page-header">
+        <!-- زر الإشعارات (الجرس) -->
+        <a href="/user/status" class="notification-btn">
+            <i class="fas fa-bell"></i>
+            <% if (typeof booking !== 'undefined' && booking) { %>
+                <span class="dot"></span>
+            <% } %>
+        </a>
+
+        <h1>السيارات المتاحة</h1>
+        <p>اكتشف تشكيلتنا الواسعة من السيارات الفاخرة</p>
+    </header>
+
+    <main class="container">
+        <div class="cars-grid">
+            <% if (cars && cars.length > 0) { %>
+                <% cars.forEach(car => { %>
+                    <div class="car-card">
+                        <div class="card-image">
+                            <img src="/<%= car.image %>" alt="صورة السيارة" class="car-img">
+                            <span class="price-tag"><%= car.price %> ج.م</span>
+                        </div>
+                        <div class="card-content">
+                            <h3><%= car.brand %></h3> <!-- تم استخدام brand بناءً على صور قاعدة البيانات -->
+                            <p class="model-year">موديل: <%= car.model %></p>
+                            <div class="card-actions">
+                                <a href="/user/details_car/<%= car.id %>" class="btn-details">التفاصيل</a>
+                                 <a href="/user/booking/<%= car.id %>" class="btn-book">حجز الآن</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="no-data">
+                    <p>عذراً، لا توجد سيارات متوفرة حالياً في المعرض.</p>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <!-- ربط ملف الـ JS المنفصل -->
+    <script src="/user/show_car.js"></script>
+</body>
+</html>

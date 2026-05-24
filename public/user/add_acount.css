@@ -1,0 +1,114 @@
+/* تنسيق عام للجسم */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* الحاوية الرئيسية بنظام الـ Flex */
+.login-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* الجانب الأيمن: الصورة والبراند */
+.brand-side {
+    flex: 1.2;
+    /* جرب المسار ده بالظبط وتأكد من حروف اسم الصورة */
+    background-image: url('/photo/cover.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 1; /* عشان نضمن إنها في الخلفية */
+}
+
+/* الطبقة اللي بتخلي الكلام يبان فوق الصورة */
+.brand-side::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* تظليل أسود خفيف */
+    z-index: -1; /* لازم تكون تحت الكلام */
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+}
+
+.brand-content h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* الجانب الأيسر: الفورم */
+.form-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    padding: 40px;
+}
+
+/* صندوق اللوجين/الريجستير */
+.login-box {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-box h2 {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* تنسيق الحقول */
+.form-control {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 5px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+    border-color: #0d6efd;
+}
+
+/* الزرار الرئيسي */
+.btn-login {
+    background: #000; /* خليناه أسود عشان يليق ببراند سيارات */
+    color: #fff;
+    padding: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-login:hover {
+    background: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* استجابة الموبايل */
+@media (max-width: 768px) {
+    .brand-side {
+        display: none; /* نخفي جانب الصورة في الموبايل عشان المساحة */
+    }
+    .form-side {
+        flex: 1;
+    }
+}

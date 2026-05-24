@@ -1,0 +1,66 @@
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.edit-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: none;
+}
+
+/* الجزء اليمين (المعاينة) */
+.brand-preview-side {
+    background-color: #1a1a2e;
+    color: white;
+    border-left: 1px solid #333;
+}
+
+.img-container img {
+    max-height: 250px;
+    object-fit: cover;
+    border: 3px solid #00d4ff;
+    transition: 0.3s;
+}
+
+.current-info p {
+    font-size: 1.1rem;
+    border-bottom: 1px solid #2a2a40;
+    padding-bottom: 10px;
+}
+
+/* الجزء الشمال (الفورم) */
+.form-side {
+    background: #ffffff;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus {
+    border-color: #00d4ff;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.2);
+}
+
+.btn-save {
+    background-color: #00d4ff;
+    color: #1a1a2e;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.btn-save:hover {
+    background-color: #00b8e6;
+}
+
+.btn-cancel {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px;
+}

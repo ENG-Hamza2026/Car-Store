@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول المدير | Hamza Store</title>
+    <!-- ربط ملف الـ CSS مع التأكد من المسار الصحيح -->
+    <link rel="stylesheet" href="/admin/add_login.css">
+    <!-- مكتبة الأيقونات -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="login-box">
+            
+            <!-- القسم الأول: الصورة (معرض السيارات) -->
+            <div class="image-section">
+                <div class="image-overlay">
+                    <h1>CAR Store</h1>
+                    <p>إدارة معرض السيارات الذكي</p>
+                </div>
+            </div>
+
+            <!-- القسم الثاني: فورم تسجيل الدخول -->
+            <div class="form-section">
+                <div class="form-header">
+                    <h2>تسجيل دخول الإدارة</h2>
+                    <p>أهلاً بك يا حمزة، يرجى إدخال بياناتك</p>
+                </div>
+
+                <form action="/add_login" method="POST">
+                    <div class="input-group">
+                        <label>رقم الموبايل</label>
+                        <div class="field">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" name="indintfire" placeholder="01xxxxxxxxx" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>كلمة المرور</label>
+                        <div class="field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" placeholder="********" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <span>دخول للمدير</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </form>
+
+                <div class="form-footer">
+                    <p>Hamza Store - Admin Panel 2026 ©</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+  <script src=/admin/add_login.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الحجوزات | Hamza Store</title>
+    <link rel="stylesheet" href="/admin/manage-Booking.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container-fluid mt-5">
+        <div class="booking-card shadow">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">إدارة طلبات الحجز</h3>
+                <span class="badge bg-info">إجمالي الطلبات: <%= bookings.length %></span>
+            </div>
+            
+            <div class="table-responsive p-4">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>اسم العميل</th>
+                            <th>نوع السيارة</th>
+                            <th>تاريخ الطلب</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% bookings.forEach(booking => { %>
+                        <tr>
+                            <td>#<%= booking.id.toString().slice(-5) %></td>
+                            <td><strong><%= booking.fullName %></strong></td>
+                            <td><%= booking.car_name %></td>
+                            <td><%= booking.createdAt.toLocaleDateString('ar-EG') %></td>
+                            <td>
+                                <% if(booking.status === 'pending') { %>
+                                    <span class="badge status-waiting">انتظار</span>
+                                <% } else if(booking.status === 'approved') { %>
+                                    <span class="badge status-approved">موافق</span>
+                                <% } else { %>
+                                    <span class="badge status-rejected">رفض</span>
+                                <% } %>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <form action="/admin/booking/approve/<%= booking.id %>"method="POST">
+                                        <button class="btn btn-sm btn-success">موافق</button>
+                                    </form>
+                                    <form action="/admin/booking/reject/<%= booking.id %>"method="POST">
+                                        <button class="btn btn-sm btn-danger">رفض</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="/admin/manage-Booking.js"></script>
+</body>
+</html>

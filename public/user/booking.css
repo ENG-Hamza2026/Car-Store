@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.booking-card {
+    display: flex;
+    flex-direction: row-reverse; /* الصورة يمين والفورم شمال */
+    background: white;
+    width: 1000px;
+    height: 650px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+
+.image-section {
+    flex: 1.2;
+    background-size: cover;      /* أهم سطر عشان الصورة تملى المساحة */
+    background-position: center; /* يخلي العربية في النص */
+    background-repeat: no-repeat;
+    position: relative;
+    background-color: #333; 
+    min-height: 100%;            /* يضمن إنها واخدة طول الكارت */
+}
+
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    color: white;
+}
+
+.car-details h1 { font-size: 2.5rem; margin-bottom: 5px; }
+.price-tag {
+    background: #ffc107;
+    color: #000;
+    padding: 5px 15px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* قسم الفورم */
+.form-section {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-header h2 { font-size: 1.8rem; color: #1a1a1a; margin-bottom: 10px; }
+.form-header p { color: #777; font-size: 0.9rem; margin-bottom: 30px; }
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 0.9rem; }
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper i {
+    position: absolute;
+    right: 15px;
+    color: #aaa;
+}
+
+.input-wrapper input, .input-wrapper textarea {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #f9f9f9;
+    transition: 0.3s;
+}
+
+.input-wrapper input:focus, .input-wrapper textarea:focus {
+    border-color: #0d6efd;
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+}
+
+.info-alert {
+    background: #e7f1ff;
+    color: #084298;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover { background: #0b5ed7; transform: translateY(-2px); }
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* استجابة الموبايل */
+@media (max-width: 850px) {
+    .booking-card { flex-direction: column; height: auto; }
+    .image-section { height: 250px; }
+}

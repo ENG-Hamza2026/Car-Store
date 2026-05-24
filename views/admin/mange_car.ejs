@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة السيارات | Hamza Store</title>
+    <link rel="stylesheet" href="/admin/manage-cars.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container mt-5">
+        <div class="manage-card shadow-lg">
+            <div class="card-header-main d-flex justify-content-between align-items-center p-4">
+                <h3 class="mb-0 text-white">قائمة السيارات المتوفرة</h3>
+                <a href="/admin/add_car" class="btn btn-add-new">
+                    <i class="fas fa-plus-circle"></i> إضافة عربية جديدة
+                </a>
+            </div>
+
+            <div class="table-responsive p-4">
+                <table class="table table-hover text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>الصورة</th>
+                            <th>الماركة</th>
+                            <th>الموديل</th>
+                            <th>السعر</th>
+                            <th>الكمية</th>
+                            <th>التحكم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% cars.forEach(car => { %>
+                        <tr>
+                            <td>
+                                <img src="<%= car.image %>" alt="car" class="car-thumb">
+                            </td>
+                            <td><strong><%= car.brand %></strong></td>
+                            <td><%= car.model %></td>
+                            <td class="text-success fw-bold"><%= car.price.toLocaleString() %> ج.م</td>
+                            <td>
+                                <% if(car.stock > 0) { %>
+                                    <span class="badge bg-primary"><%= car.stock %> متوفر</span>
+                                <% } else { %>
+                                    <span class="badge bg-danger">نفذت الكمية</span>
+                                <% } %>
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <!-- في ملف عرض السيارات -->
+                                     <a href="/admin/edit_car/<%= car.id %>" class="btn btn-warning">تعديل</a>
+                                        <i class="fas fa-edit"></i> تعديل
+                                    </a>
+                                    <form action="/admin/delete_car/<%= car._id %>?_method=DELETE" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-delete btn-sm btn-confirm">
+                                            <i class="fas fa-trash-alt"></i> مسح
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin/manage-cars.js"></script>
+</body>
+</html>

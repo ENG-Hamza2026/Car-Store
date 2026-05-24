@@ -1,0 +1,63 @@
+body {
+    background-color: #f4f7f6;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.manage-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+}
+
+.card-header-main {
+    background: #1a1a2e;
+}
+
+.btn-add-new {
+    background-color: #00d4ff;
+    color: #1a1a2e;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-add-new:hover {
+    background-color: #00b8e6;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.car-thumb {
+    width: 80px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+/* أزرار التحكم */
+.btn-edit {
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+}
+
+.btn-edit:hover {
+    background-color: #e0a800;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+}
+
+.btn-delete:hover {
+    background-color: #bb2d3b;
+}
+
+.table thead th {
+    font-weight: 600;
+    font-size: 1rem;
+}

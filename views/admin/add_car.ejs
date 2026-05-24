@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة سيارة جديدة | Hamza Store</title>
+    <link rel="stylesheet" href="/css/add-car.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="add-car-card shadow-lg">
+                    <div class="card-header-custom text-center">
+                        <h2><i class="fas fa-car"></i> إضافة سيارة جديدة للمتجر</h2>
+                        <p>أدخل بيانات السيارة بدقة لتظهر للعملاء بشكل احترافي</p>
+                    </div>
+
+                    <form action="/admin/add-car" method="POST" enctype="multipart/form-data" class="p-4">
+                        <div class="row">
+                            <div class="col-md-7">
+                                <div class="mb-3">
+                                    <label class="form-label">اسم السيارة (البراند)</label>
+                                    <input type="text" name="brand" class="form-control" placeholder="مثلاً: BMW" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">الموديل (سنة الصنع أو الفئة)</label>
+                                    <input type="text" name="model" class="form-control" placeholder="مثلاً: M4 Competition 2024" required>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">السعر (ج.م)</label>
+                                        <input type="number" name="price" class="form-control" placeholder="0.00" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">العدد المتاح (الكمية)</label>
+                                        <input type="number" name="stock" class="form-control" placeholder="1" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">وصف قصير للسيارة</label>
+                                    <textarea name="description" class="form-control" rows="3" placeholder="اكتب مواصفات سريعة..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5 text-center border-start">
+                                <label class="form-label d-block mb-3">صورة السيارة</label>
+                                <div class="image-upload-wrapper">
+                                    <div id="imagePreview" class="preview-box">
+                                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                        <p>اضغط لاختيار صورة</p>
+                                    </div>
+                                    <input type="file" name="image" id="carImageInput" class="file-input" accept="image/*" required>
+                                </div>
+                                <small class="text-muted">يفضل استخدام صور بخلفية شفافة أو احترافية</small>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex gap-3 justify-content-center">
+                            <button type="submit" class="btn btn-add-submit">
+                                <i class="fas fa-check-circle"></i> نشر السيارة في المتجر
+                            </button>
+                            <a href="/admin/dashboard" class="btn btn-secondary-custom">
+                                <i class="fas fa-times"></i> إلغاء
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/add-car.js"></script>
+</body>
+</html>

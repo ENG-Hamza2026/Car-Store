@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Car Store</title>
+    <!-- ربط ملف الـ CSS الخارجي -->
+    <link rel="stylesheet" href="/admin/DashBoard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- الشريط الجانبي الثابت -->
+    <aside class="sidebar">
+        <div class="logo-area">
+            <h2>CAR STORE<br><small>لوحة الإدارة</small></h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/admin/Dashboard" class="active">📊 الإحصائيات</a></li>
+            <li><a href="/admin/mange_car">🚗 إدارة السيارات</a></li> <!-- تعديل المسار ليتناسب مع الـ Route عندك -->
+            <li><a href="/admin/mange_booking">📅 الحجوزات</a></li>
+            <li><a href="/admin/profile">👤 الملف الشخصي</a></li>
+        </ul>
+        <a href="/logout" class="logout-btn">🔴 تسجيل الخروج</a>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <header class="header-top">
+            <div class="welcome-text">
+                <!-- عرض اسم المستخدم ديناميكياً -->
+                <h1>مرحباً، <%= typeof user !== 'undefined' ? user.name : 'حمزة' %> 👋</h1>
+                <p>إليك آخر تحديثات متجر السيارات اليوم</p>
+            </div>
+        </header>
+
+        <!-- كروت الإحصائيات -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>إجمالي المبيعات</h3>
+                    <!-- المتغير totalSales القادم من JS -->
+                <div class="number">
+                  <%= totalSales %> ج.م
+                </div>
+                </div>
+                <div class="stat-icon">💰</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>الطلبات الناجحة</h3>
+                    <!-- المتغير successfulOrders القادم من JS -->
+                    <div class="number"><%= successfulOrders %></div>
+                </div>
+                <div class="stat-icon">✅</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>السيارات المتاحة</h3>
+                    <!-- المتغير availableCars القادم من JS -->
+                    <div class="number"><%= availableCars %></div>
+                </div>
+                <div class="stat-icon">🚗</div>
+            </div>
+        </section>
+
+        <!-- جدول الحجوزات -->
+        <section class="table-card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>أحدث الحجوزات</h3>
+                <a href="/admin/mange_booking" class="view-all-btn" style="color: var(--accent-blue); text-decoration: none; font-size: 14px;">عرض الكل</a>
+            </div>
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>العميل</th>
+                        <th>السيارة</th>
+                        <th>التاريخ</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- المتغير reservations القادم من JS -->
+                    <% if (typeof reservations !== 'undefined' && reservations.length > 0) { %>
+                        <% reservations.forEach((res, index) => { %>
+                            <tr>
+                                <td><%= index + 1 %></td>
+                                <td><%= res.fullName %></td>
+                                <td><%= res.car_name %></td>
+                                <td><%= new Date(res.createdAt).toLocaleDateString('ar-EG') %></td>
+                                <td>
+                                    <span class="status-badge <%= res.status === 'completed' ? 'status-success' : 'status-pending' %>">
+                                        <%= res.status === 'completed' ? 'مكتمل' : 'قيد المعالجة' %>
+                                    </span>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 30px; color: #94a3b8;">
+                                لا توجد حجوزات مسجلة حالياً.
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<script src="/admin/DashBoard.js"></script>
+
+</body>
+</html>

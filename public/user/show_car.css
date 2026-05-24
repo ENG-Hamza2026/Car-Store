@@ -1,0 +1,215 @@
+/* تنسيق الصفحة العام */
+body {
+    background-color: #f8f9fa;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-header {
+    text-align: center;
+    padding: 60px 20px; /* زيادة الـ padding للجوانب عشان الموبايل */
+    background: #1a1a1a;
+    color: white;
+    margin-bottom: 30px;
+}
+
+/* شبكة العرض (Grid) - التعديل الأساسي هنا */
+.cars-grid {
+    display: grid;
+    /* التعديل: جعل الشبكة مرنة جداً بحيث تتكيف مع أي عرض شاشة */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    justify-content: center;
+}
+
+/* تصميم الكارت */
+.car-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.car-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card-image {
+    position: relative;
+    width: 100%;
+    height: 200px; /* زيادة الطول قليلاً ليناسب عرض الكارت */
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* لضمان عدم تمطط الصورة */
+}
+
+.price-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 10px; /* تغييرها لليمين لتناسب التصميم العربي */
+    background: #28a745;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.card-content {
+    padding: 20px;
+    text-align: right; /* ضمان محاذاة النصوص لليمين */
+}
+
+.model-year {
+    color: #777;
+    font-size: 0.95rem;
+    display: block;
+    margin-top: 5px;
+}
+
+/* الأزرار داخل الكارت */
+.card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: auto; /* دفع الأزرار لأسفل الكارت دائماً */
+    padding: 0 20px 20px 20px;
+}
+
+.btn-details, .btn-book {
+    flex: 1;
+    padding: 12px 5px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+.btn-details {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.btn-book {
+    background: #007bff;
+    color: white;
+}
+
+.btn-book:hover { 
+    background: #0056b3; 
+}
+
+/* --- Media Queries للتجاوب مع الموبايل --- */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .page-header {
+        padding: 40px 15px;
+    }
+
+    .cars-grid {
+        /* في الموبايلات، الكروت تأخذ مساحة أكبر وتظهر تحت بعضها بشكل أوضح */
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    .card-actions {
+        flex-direction: row-reverse; /* ترتيب الأزرار لسهولة الاستخدام */
+    }
+}
+
+@media (max-width: 480px) {
+    .cars-grid {
+        /* موبايل صغير جداً: كارت واحد في الصف */
+        grid-template-columns: 1fr;
+    }
+    
+    .price-tag {
+        font-size: 0.9rem;
+    }
+}
+
+/* --- تنسيق أيقونة الإشعارات (الجرس) --- */
+
+.notification-btn {
+    position: absolute;
+    top: 25px;
+    left: 25px; /* جهة اليسار لأن الصفحة RTL */
+    background: white;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.notification-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+    background: #f8f9fa;
+    color: #007bff;
+}
+
+.notification-btn i {
+    font-size: 1.3rem;
+}
+
+/* النقطة الحمراء للإشعار الجديد */
+.dot {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    height: 12px;
+    width: 12px;
+    background-color: #dc3545; /* لون أحمر للتنبيه */
+    border-radius: 50%;
+    border: 2px solid white;
+    animation: pulse-dot 1.5s infinite;
+}
+
+/* أنيميشن نبض للنقطة الحمراء لجذب الانتباه */
+@keyframes pulse-dot {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* تعديل للهيدر لضمان ظهور الزرار بشكل صحيح */
+.page-header {
+    position: relative; /* مهم جداً عشان الـ absolute يشتغل صح */
+}
+
+/* التجاوب مع الموبايل */
+@media (max-width: 768px) {
+    .notification-btn {
+        top: 15px;
+        left: 15px;
+        width: 40px;
+        height: 40px;
+    }
+}

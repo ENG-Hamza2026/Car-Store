@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأكيد الحجز | Hamza Store</title>
+    <link rel="stylesheet" href="/user/booking.css">
+    <link rel="stylesheet" href="/user/booking.css">
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="booking-card">
+      <!-- الجانب الأيمن: عرض السيارة -->
+               <div class="image-section" style="background-image: url('/<%= car.image %>');"> 
+                 <div class="overlay">
+                <div class="car-details">
+               <h1 id="carName"><%= car.brand %> <%= car.model %></h1> 
+               <p id="carModel">موديل <%= car.year %></p>
+             <div class="price-tag"><%= car.price %> ج.م</div>
+            </div>
+            </div>
+        </div>
+
+        <!-- الجانب الأيسر: فورم الحجز -->
+        <div class="form-section">
+            <div class="form-header">
+                <h2>تأكيد طلب الحجز</h2>
+                <p>برجاء إدخال بياناتك للتواصل معك من قبل الإدارة</p>
+            </div>
+
+            <form id="bookingForm">
+                 <input type="hidden" id="carID" value="<%= car.id %>">
+
+                <div class="input-group">
+                    <label>الاسم بالكامل</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="fullName" name="fillname" placeholder="ادخل اسمك الثلاثي" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>رقم الموبايل</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>العنوان بالتفصيل</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <textarea id="address" name="address"  rows="3" placeholder="المحافظة - المدينة - اسم الشارع" required></textarea>
+                    </div>
+                </div>
+
+                <div class="info-alert">
+                    <i class="fas fa-info-circle"></i>
+                    <span>سيقوم فريق الإدارة بمراجعة طلبك والتواصل معك في أقرب وقت.</span>
+                </div>
+
+                <button type="submit" class="submit-btn">إرسال طلب الحجز الآن</button>
+                
+                <a href="/user/main" class="back-home">العودة للرئيسية</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="/user/booking.js"></script>
+</body>
+</html>
