@@ -2,6 +2,7 @@ const express = require('express');
 const admin = require("../../models/admin")
 const user = require("../../models/user")
 const {Op} = require("sequelize")
+const bcrypt = require('bcrypt');
 
 exports.login = async(req,res) => {
     try{
@@ -13,19 +14,18 @@ exports.login = async(req,res) => {
         if (!foundUser){
             return res.send("لا يوجد حساب بهذا الايمل والرقم")
         }
-
-        if (foundUser.password != password){
+        const match = await bcrypt.compare(password,foundUser.password)
+        if (!match){
             return res.send ("كلمة المرور خطا")
         }
 
-req.session.user = { id: foundUser.id, name: foundUser.name }; // تأكد من استخدام foundUser وليس user
+     req.session.user = { id: foundUser.id, name: foundUser.name }; 
 
 req.session.save((err) => {
     if (err) {
         console.log("Session Save Error:", err);
         return res.status(500).json({ message: "خطأ في حفظ الجلسة" });
     }
-    // ابعت رد JSON فقط، والفرونت إند هو اللي هيوجه المستخدم
     return res.status(200).json({ message: "تم تسجيل الدخول بنجاح" });
 });
 
@@ -53,8 +53,8 @@ const {indintfire , password } = req.body;
         if (!foundAdmin){
             return res.send("لا يوجد حساب بهذا الايمل والرقم")
         }
-
-        if (foundAdmin.password != password){
+        const match = await bcrypt.compare(password,foundAdmin.password)
+        if (!match){
             return res.send ("كلمة المرور خطا")
         }
 
@@ -80,7 +80,8 @@ exports.logout = (req, res) => {
 exports.add_acount = async (req,res) => {
     try{
         const {name,email,password,phone,adress} =req.body;
-           await user.create({name,email,password,phone,adress})
+        const hash = await bcrypt.hash (password,10)
+           await user.create({name,email,password:hash,phone,adress})
            res.redirect("/user/main")
     }
 
